@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Luz y Mateo 💗</title>
+  <meta name="description" content="Una página para celebrar lo nuestro." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Petit+Formal+Script&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fff7fb;
+      --ink:#2b2b2b;
+      --brand:#ff5fa2;
+      --brand-2:#ff8ec7;
+      --card:#ffffff;
+      --muted:#4a4a4a; /* ↑ un poco más oscuro para mejor contraste */
+      --ring:rgba(255,95,162,.35);
+      --shadow: 0 10px 30px rgba(0,0,0,.06);
+      --radius:18px;
+      --max:980px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:var(--brand);text-decoration:none}
+    img{max-width:100%;height:auto;display:block}
+    .wrap{max-width:var(--max);margin:auto;padding:24px}
+    .hero{
+      position:relative;overflow:hidden;border-radius:28px;background:
+        radial-gradient(1200px 600px at -10% -10%, #ffe3f1 0%, transparent 60%),
+        radial-gradient(900px 500px at 110% 0%, #ffeaf6 0%, transparent 60%),
+        radial-gradient(1000px 500px at 50% 120%, #ffe3f1 0%, transparent 60%),
+        linear-gradient(180deg,#fff 0%, #ffeef7 100%);
+      padding:56px 28px;box-shadow:var(--shadow);border:1px solid #ffe2f0;
+    }
+    .title{
+      font-family:"Petit Formal Script", Georgia, "Times New Roman", serif; /* fallback mejorado */
+      font-size:clamp(36px,6.5vw,66px);line-height:1.05;margin:4px 0;color:#d81b60;text-align:center
+    }
+    .subtitle{margin:10px 0 0;text-align:center;color:var(--muted)}
+    .counter{margin:26px auto 0;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+    .pill{background:var(--card);border:1px solid #ffd3e7;border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);min-width:120px;text-align:center}
+    .pill b{display:block;font-size:28px}
+    .cta-row{margin:18px auto 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    .btn{display:inline-block;border-radius:999px;padding:12px 18px;font-weight:600;border:2px solid var(--brand);box-shadow:0 8px 20px var(--ring);transition:.2s background,.2s color}
+    .btn.primary{background:var(--brand);color:white;border-color:var(--brand)}
+    .btn:hover{transform:translateY(-1px)}
+    section{margin:28px 0}
+    .card{background:var(--card);border-radius:var(--radius);padding:20px;border:1px solid #f6cfe1;box-shadow:var(--shadow)}
+    h2{font-size:clamp(22px,2.8vw,30px);margin:0 0 14px 0;display:flex;align-items:center;gap:10px}
+    h2 .tag{font-size:.85rem;font-weight:600;color:#d81b60;background:#ffe8f2;border:1px solid #ffd3e7;border-radius:999px;padding:6px 10px}
+    .timeline{display:grid;gap:14px}
+    .t-item{display:grid;grid-template-columns:100px 1fr;gap:12px;align-items:start;border-left:3px solid #ffd0e5;padding-left:12px}
+    .t-date{font-weight:700;color:#c2185b}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    @media (max-width:760px){.t-item{grid-template-columns:90px 1fr}.gallery{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:480px){.gallery{grid-template-columns:1fr}}
+    .note{color:var(--muted);font-size:.95rem}
+    .letter{white-space:pre-line;line-height:1.65}
+    .hearts{pointer-events:none;position:absolute;inset:0;overflow:hidden}
+    .heart{position:absolute;width:14px;height:14px;background:var(--brand);transform:rotate(45deg);opacity:.8;animation:floatUp linear forwards}
+    .heart:before,.heart:after{content:"";position:absolute;width:14px;height:14px;background:inherit;border-radius:50%}
+    .heart:before{left:-7px}
+    .heart:after{top:-7px}
+    @keyframes floatUp{0%{transform:translateY(0) rotate(45deg) scale(.8);opacity:.0}10%{opacity:.9}90%{opacity:.8}100%{transform:translateY(-120vh) rotate(45deg) scale(1.1);opacity:0}}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    @media (max-width:900px){.grid-2{grid-template-columns:1fr}}
+    footer{margin:28px 0 10px;color:var(--muted);text-align:center;font-size:.9rem}
+    .reveal{margin-top:10px}
+    .hidden{display:none}
+    .kbd{font-family:ui-monospace,Menlo,Consolas,monospace;background:#ffeef7;border:1px solid #ffd3e7;border-radius:6px;padding:2px 6px}
+
+    @media (prefers-reduced-motion: reduce){
+      .heart{animation:none}
+    }
+  </style>
+</head>
+<body>
+  <script>
+    const CONFIG = {
+      nombres: "Luz & Mateo",
+      fechaInicio: "2025-07-14",
+      playlist: "https://open.spotify.com/embed/playlist/33rKugPZp75awzWoNtNaxL",
+      youtube: "https://www.youtube.com/embed/LypslWGSvSI",
+      galeria: [
+        "https://i.imgur.com/eCrZsHy.jpeg",
+        "https://i.imgur.com/D3zOFkg.jpeg",
+        "https://i.imgur.com/k81XpxR.jpeg",
+        "https://i.imgur.com/NiDbSsI.jpeg",
+        "https://i.imgur.com/rEkclzW.jpeg",
+        "https://i.imgur.com/9WsngV1.jpeg"
+      ],
+      momentos: [
+        {fecha:"25/12/2024", texto:"Primer beso (no me acuerdo bien)😘"},
+        {fecha:"25/12/2024", texto:"Primera vez que te regale flores"},
+        {fecha:"20/04/2025", texto:"Fuimos al parque (obligado)🎢"},
+        {fecha:"08/08/2025", texto:"Ultimo dia juntos en invierno❄"},
+        {fecha:"13/09/2025", texto:"Nos volvemos a ver🛩"}
+      ],
+      carta: `La verdad nunca hice esto es la primera vez que escribo una carta, capaz algunos errores de ortografía tengo pero bueno ya fue, era para que sepas lo buena persona que sos, me hiciste pasar un invierno distinto y si no fuera por vos nose que hubiera echo, me re gustó que me acompañes en todo lo que quería hacer y que nunca dijiste que no, sos la persona más segunda que conocí y en tan poco tiempo te volviste tan especial, bah tan poco no porque desde que te crucé el año pasado dije esta chica tiene una energía y un carisma que no otra persona tiene, por más que estés enojada (que todavía no te vi tan enojada jajaja) siempre estás con esa sonrisa y nada te escribía esto porque como sos de la antigua épocas donde eran más románticos seguro te guste que te escriban cartas y eso, bueno para terminar todo esto me salió de la nada y lo quise escribir.
+
+Te regalo una🌹porque no hay emoji de tulipán y eso te lo voy a dar en persona 
+
+Te amo y te quiero mucho 
+
+Atentamente Mateo (El último romántico)`,
+      mensajesSecretos: [
+        "Spoiler: hoy te espero con chocolate 🍫",
+        "Plan sorpresa: picnic el finde 🧺",
+        "Dato: me gustás + que el helado 😋",
+        "Quiero un millón de domingos con vos ☀"
+      ],
+      color1: "#ff5fa2",
+      color2: "#ff8ec7"
+    };
+  </script>
+
+  <div class="wrap">
+    <header class="hero" id="hero">
+      <div class="hearts" aria-hidden="true" id="hearts"></div>
+      <h1 class="title" id="names">Pajarito 🐥 y Tute</h1>
+      <p class="subtitle">Desde <span id="start-date"></span> hasta el infinito💫</p>
+      <div class="counter" id="counter" aria-live="polite"></div>
+      <div class="cta-row">
+        <a class="btn primary" href="#galeria">Ver fotos</a>
+        <a class="btn" href="#musica">Nuestra música</a>
+        <a class="btn" href="#carta">Carta</a>
+      </div>
+    </header>
+  </div>
+
+  <div class="wrap grid-2">
+    <section class="card">
+      <h2>Momentos <span class="tag">línea de tiempo</span></h2>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <section class="card" id="musica">
+      <h2>Nuestra playlist <span class="tag">música</span></h2>
+      <div style="position:relative;">
+        <iframe title="Spotify" style="border:0;border-radius:14px;width:100%;height:352px"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          src="" id="sp"></iframe>
+      </div>
+      <div class="reveal">
+        <details>
+          <summary>Rels B - TU VAS SIN (fav)</summary>
+          <div style="margin-top:8px">
+            <iframe id="yt" width="100%" height="315" style="border:0;border-radius:14px"
+              src="" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card" id="galeria">
+      <h2>Galería <span class="tag">nosotros</span></h2>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section class="card" id="carta">
+      <h2>Cartita <span class="tag">para vos</span></h2>
+      <p class="letter" id="letter"></p>
+      <button class="btn reveal" id="revealBtn">Ver un mensajito secreto</button>
+      <p id="secret" class="hidden"></p>
+    </section>
+  </div>
+
+  <footer>
+    Hecho con 💗 para <span id="by"></span>.
+  </footer>
+
+  <script>
+    document.documentElement.style.setProperty('--brand', CONFIG.color1);
+    document.documentElement.style.setProperty('--brand-2', CONFIG.color2);
+    document.title = `${CONFIG.nombres} — Nuestro rinconcito`;
+
+    const namesEl = document.getElementById('names');
+    namesEl.textContent = CONFIG.nombres;
+    document.getElementById('by').textContent = (CONFIG.nombres.split('&')[0] || 'Yo').trim();
+
+    const startDate = new Date(CONFIG.fechaInicio + "T00:00:00");
+    document.getElementById('start-date').textContent =
+      startDate.toLocaleDateString('es-AR', { day:'2-digit', month:'long', year:'numeric' });
+
+    function diffParts(from, to){
+      let years = to.getFullYear() - from.getFullYear();
+      let months = to.getMonth() - from.getMonth();
+      let days = to.getDate() - from.getDate();
+      if (days < 0) { months -= 1; const prevMonth = new Date(to.getFullYear(), to.getMonth(), 0); days += prevMonth.getDate(); }
+      if (months < 0) { years -= 1; months += 12; }
+      const ms = to - from;
+      const hours = Math.floor(ms / 36e5);
+      const totalDays = Math.floor(ms / 864e5);
+      return {years, months, days, hours, totalDays};
+    }
+    function renderCounter(){
+      const now = new Date();
+      const d = diffParts(startDate, now);
+      document.getElementById('counter').innerHTML = [
+        ['Años', d.years],['Meses', d.months],['Días', d.days],
+        ['Total días', d.totalDays],['Horas', d.hours]
+      ].map(([l,v])=>`<div class="pill"><b>${v}</b><span>${l}</span></div>`).join('');
+    }
+    renderCounter();
+    setInterval(renderCounter, 3600000);
+
+    CONFIG.momentos.forEach(m=>{
+      const row = document.createElement('div');
+      row.className='t-item card'; row.style.border='none';
+      row.innerHTML = `<div class="t-date">${m.fecha}</div><div>${m.texto}</div>`;
+      document.getElementById('timeline').appendChild(row);
+    });
+
+    CONFIG.galeria.forEach((src,i)=>{
+      const f = document.createElement('figure'); f.style.margin=0;
+      f.innerHTML = `<img loading="lazy" src="${src}" alt="Foto ${i+1}">`;
+      document.getElementById('gallery').appendChild(f);
+    });
+
+    document.getElementById('letter').textContent = CONFIG.carta;
+    document.getElementById('revealBtn').addEventListener('click', ()=>{
+      const msg = CONFIG.mensajesSecretos[Math.floor(Math.random()*CONFIG.mensajesSecretos.length)];
+      const s = document.getElementById('secret');
+      s.textContent = msg; s.classList.remove('hidden');
+    });
+
+    document.getElementById('sp').src = CONFIG.playlist;
+    document.getElementById('yt').src = CONFIG.youtube;
+
+    const hearts = document.getElementById('hearts');
+    function spawnHeart(){
+      const h = document.createElement('div');
+      h.className='heart';
+      const size = 10 + Math.random()*18;
+      h.style.width = h.style.height = size+'px';
+      h.style.left = (Math.random()*100)+'%';
+      h.style.bottom = '-20px';
+      h.style.opacity = (0.5 + Math.random()*0.5).toFixed(2);
+      h.style.animationDuration = (6 + Math.random()*6)+'s';
+      hearts.appendChild(h);
+      setTimeout(()=>h.remove(), 12000);
+    }
+    for(let i=0;i<18;i++) setTimeout(spawnHeart, i*120);
+    setInterval(()=>{ for(let i=0;i<3;i++) spawnHeart(); }, 1200);
+  </script>
+</body>
+</html>
